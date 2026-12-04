@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCORE PREDICT</title>
+<style>
+body{background:#08111f;color:white;font-family:Arial;margin:0;padding:20px}
+h1{text-align:center;color:#53d69a}
+.card{background:#14243a;padding:18px;border-radius:15px;margin:15px 0}
+input,select{box-sizing:border-box;width:100%;padding:13px;margin:7px 0;background:#20334b;color:white;border:1px solid #456;border-radius:8px}
+button{width:100%;padding:15px;background:#53d69a;color:#071a12;font-weight:bold;border:0;border-radius:9px;margin-top:12px}
+.result{text-align:center;font-size:30px;color:#53d69a;font-weight:bold}
+small{color:#aab8c8}
+</style>
+</head>
+<body>
+<h1>⚽ SCORE PREDICT</h1>
+<p style="text-align:center;color:#9aabc0">AUTOMATIC FOOTBALL PREDICTION</p>
+<div class="card">
+<h3>Prediksi Pertandingan</h3>
+<select id="league">
+<option>Premier League</option>
+<option>LaLiga</option>
+<option>Serie A</option>
+<option>Bundesliga</option>
+<option>Ligue 1</option>
+<option>Champions League</option>
+<option>Liga lainnya</option>
+</select>
+<input id="home" placeholder="Tim kandang">
+<input id="away" placeholder="Tim tandang">
+<input id="hgf" type="number" step=".1" placeholder="Rata-rata gol kandang">
+<input id="hga" type="number" step=".1" placeholder="Rata-rata kebobolan kandang">
+<input id="agf" type="number" step=".1" placeholder="Rata-rata gol tandang">
+<input id="aga" type="number" step=".1" placeholder="Rata-rata kebobolan tandang">
+<button onclick="predict()">PREDIKSI SKOR</button>
+</div>
+<div class="card" id="result" style="display:none">
+<h3 style="text-align:center">HASIL PREDIKSI</h3>
+<div class="result" id="score"></div>
+<p id="teams" style="text-align:center"></p>
+<p id="ht" style="text-align:center"></p>
+<small>Hasil merupakan estimasi statistik, bukan kepastian.</small>
+</div>
+<script>
+function fact(n){let x=1;for(let i=2;i<=n;i++)x*=i;return x}
+function prob(k,l){return Math.exp(-l)*Math.pow(l,k)/fact(k)}
+function predict(){
+let h=home.value.trim(),a=away.value.trim();
+let v=['hgf','hga','agf','aga'].map(x=>Number(document.getElementById(x).value));
+if(!h||!a||v.some(x=>!Number.isFinite(x)||x<0||x>5)){alert('Lengkapi nama tim dan statistik (0-5)');return}
+let lh=Math.min(4,(v[0]+v[3])/2+.15);
+let la=Math.min(4,(v[2]+v[1])/2);
+let best=-1,hs=0,as=0;
+for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){
+let p=prob(i,lh)*prob(j,la);
+if(p>best){best=p;hs=i;as=j}
+}
+score.textContent=hs+' - '+as;
+teams.textContent=h+' vs '+a+' • '+league.value;
+ht.textContent='Prediksi HT: '+Math.round(lh*.45)+' - '+Math.round(la*.45);
+result.style.display='block';
+}
+</script>
+</body>
+</html>
