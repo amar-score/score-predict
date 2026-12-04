@@ -1,9 +1,8 @@
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-      - name: Setup Android SDK
         run: |
           yes | sdkmanager --licenses
           sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Build SCORE PREDICT APK
 
 on:
   workflow_dispatch:
